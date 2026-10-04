@@ -23,6 +23,8 @@ import {
   PAGES,
   SECTION_TYPE_LABELS,
   SECTION_TYPES,
+  SKILL_LEVEL_LABELS,
+  SKILL_LEVELS,
   SOCIAL_ICON_LABELS,
   SOCIAL_ICONS,
   type Page,
@@ -106,6 +108,7 @@ export function SkillForm({ skill }: { skill?: Skill }) {
   const fields: FieldConfig<SkillValues>[] = [
     { name: "name", label: "Name", kind: "text" },
     { name: "category", label: "Category", kind: "text", description: "Skills are grouped by category, e.g. Frontend." },
+    { name: "level", label: "Level", kind: "select", options: SKILL_LEVELS.map((level) => ({ value: String(level), label: `${level} · ${SKILL_LEVEL_LABELS[level]}` })) },
     { name: "description", label: "Description", kind: "textarea", rows: 3 },
     featuredField,
     visibleField,
@@ -113,6 +116,7 @@ export function SkillForm({ skill }: { skill?: Skill }) {
   const values: SkillValues = {
     name: text(skill?.name),
     category: text(skill?.category),
+    level: String(skill?.level ?? 3),
     description: text(skill?.description),
     featured: skill?.featured ?? false,
     visible: skill?.visible ?? true,

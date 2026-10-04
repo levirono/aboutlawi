@@ -22,6 +22,8 @@ export const skills = pgTable("skills", {
   name: text("name").notNull(),
   category: text("category").notNull(),
   description: text("description"),
+  /** Proficiency from 1 (beginner) to 5 (expert). */
+  level: integer("level").notNull().default(3),
   featured: boolean("featured").notNull().default(false),
   ...listingColumns,
   ...timestampColumns,

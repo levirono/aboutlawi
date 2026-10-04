@@ -1,0 +1,1 @@
+ALTER TABLE "skills" ADD COLUMN "level" integer DEFAULT 3 NOT NULL;

@@ -69,3 +69,14 @@ export const SOCIAL_ICON_LABELS: Record<SocialIcon, string> = {
   website: "Website",
   other: "Other",
 };
+
+export const SKILL_LEVELS = [1, 2, 3, 4, 5] as const;
+export type SkillLevel = (typeof SKILL_LEVELS)[number];
+
+export const SKILL_LEVEL_LABELS: Record<SkillLevel, string> = {
+  1: "Beginner",
+  2: "Familiar",
+  3: "Proficient",
+  4: "Advanced",
+  5: "Expert",
+};

@@ -94,6 +94,8 @@ const skillShape = {
   name: requiredText("Name", 80),
   category: requiredText("Category", 60),
   description: optionalText(400),
+  // Coerced: the admin form's select submits the level as a string.
+  level: z.coerce.number<string | number>().int().min(1, { error: "Choose a level." }).max(5),
   featured: z.boolean(),
   ...listingFields,
 };

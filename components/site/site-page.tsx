@@ -8,7 +8,7 @@ import {
   ProjectGrid,
   SectionHeading,
   SeeAllLink,
-  SkillChips,
+  SkillRows,
   SkillGroups,
 } from "@/components/site/blocks";
 import { ContactForm } from "@/components/site/contact-form";
@@ -133,7 +133,7 @@ async function SectionView({ section, items }: { section: PageSection; items: Re
       return (
         <Block>
           <PreviewHeader section={section} />
-          <SkillChips skills={skills} />
+          <SkillRows skills={skills} />
         </Block>
       );
     }

@@ -75,7 +75,7 @@ export async function deleteProject(id: number): Promise<Project | null> {
 
 export const listPublicSkills = cache(async (options: { featuredOnly?: boolean; limit?: number } = {}) => {
   const query = db()
-    .select({ id: skills.id, name: skills.name, category: skills.category, description: skills.description })
+    .select({ id: skills.id, name: skills.name, category: skills.category, description: skills.description, level: skills.level })
     .from(skills)
     .where(and(eq(skills.visible, true), options.featuredOnly ? eq(skills.featured, true) : undefined))
     .orderBy(asc(skills.position), asc(skills.name));

@@ -165,17 +165,17 @@ async function main() {
     ]),
 
     db.insert(schema.skills).values([
-      { name: "TypeScript", category: "Languages", featured: true, position: 0 },
-      { name: "SQL", category: "Languages", featured: true, position: 1 },
-      { name: "Python", category: "Languages", position: 2 },
-      { name: "React", category: "Frontend", featured: true, position: 3 },
-      { name: "Next.js", category: "Frontend", featured: true, position: 4 },
-      { name: "Tailwind CSS", category: "Frontend", featured: true, position: 5 },
-      { name: "Node.js", category: "Backend", featured: true, position: 6 },
-      { name: "PostgreSQL", category: "Backend", featured: true, position: 7 },
-      { name: "Drizzle ORM", category: "Backend", position: 8 },
-      { name: "Docker", category: "Tooling", featured: true, position: 9 },
-      { name: "GitHub Actions", category: "Tooling", position: 10 },
+      { name: "TypeScript", category: "Languages", level: 5, featured: true, position: 0 },
+      { name: "SQL", category: "Languages", level: 4, featured: true, position: 1 },
+      { name: "Python", category: "Languages", level: 3, position: 2 },
+      { name: "React", category: "Frontend", level: 5, featured: true, position: 3 },
+      { name: "Next.js", category: "Frontend", level: 5, featured: true, position: 4 },
+      { name: "Tailwind CSS", category: "Frontend", level: 4, featured: true, position: 5 },
+      { name: "Node.js", category: "Backend", level: 4, featured: true, position: 6 },
+      { name: "PostgreSQL", category: "Backend", level: 4, featured: true, position: 7 },
+      { name: "Drizzle ORM", category: "Backend", level: 3, position: 8 },
+      { name: "Docker", category: "Tooling", level: 3, featured: true, position: 9 },
+      { name: "GitHub Actions", category: "Tooling", level: 3, position: 10 },
     ]),
 
     db.insert(schema.achievements).values([

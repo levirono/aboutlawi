@@ -5,7 +5,9 @@ import { Reveal } from "@/components/site/reveal";
 import { SmartLink } from "@/components/site/smart-link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import type { ProjectCard as ProjectCardData } from "@/server/db/queries/content";
+import { SKILL_LEVEL_LABELS, SKILL_LEVELS, type SkillLevel } from "@/shared/constants";
 
 /* Presentational building blocks shared by every public page. They render only what they are given. */
 
@@ -124,14 +126,51 @@ export function ProjectGrid({ projects }: { projects: ProjectCardData[] }) {
   );
 }
 
-type SkillData = { id: number; name: string; category: string; description: string | null };
+type SkillData = { id: number; name: string; category: string; description: string | null; level: number };
 
-export function SkillChips({ skills }: { skills: SkillData[] }) {
+/** Square-segment level meter: one segment per level, filled up to the skill's level. */
+export function SkillMeter({ level }: { level: number }) {
+  const label = SKILL_LEVEL_LABELS[level as SkillLevel] ?? "";
   return (
-    <ul role="list" className="flex flex-wrap gap-2">
+    <span className="flex items-center gap-3">
+      <span
+        role="meter"
+        aria-valuemin={1}
+        aria-valuemax={SKILL_LEVELS.length}
+        aria-valuenow={level}
+        aria-valuetext={`${label}, level ${level} of ${SKILL_LEVELS.length}`}
+        className="flex gap-1"
+      >
+        {SKILL_LEVELS.map((step) => (
+          <span
+            key={step}
+            className={cn("h-1.5 w-5 sm:w-6", step <= level ? "bg-zinc-900 dark:bg-zinc-50" : "bg-zinc-200 dark:bg-zinc-800")}
+          />
+        ))}
+      </span>
+      <span className="w-20 text-xs text-zinc-500 dark:text-zinc-400" aria-hidden="true">
+        {label}
+      </span>
+    </span>
+  );
+}
+
+/** Skills as plain rows: name (and description) on the left, level meter on the right. */
+export function SkillRows({ skills }: { skills: SkillData[] }) {
+  return (
+    <ul role="list" className="grid gap-x-12 border-t border-zinc-200 md:grid-cols-2 dark:border-zinc-800">
       {skills.map((skill, index) => (
-        <Reveal as="li" key={skill.id} index={index}>
-          <span className="inline-block rounded-full border border-zinc-200 px-4 py-2 text-sm dark:border-zinc-800">{skill.name}</span>
+        <Reveal
+          as="li"
+          key={skill.id}
+          index={index}
+          className="flex flex-col gap-3 border-b border-zinc-200 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 dark:border-zinc-800"
+        >
+          <span className="flex flex-col gap-1">
+            <span className="font-medium">{skill.name}</span>
+            {skill.description && <span className="text-sm text-zinc-500 dark:text-zinc-400">{skill.description}</span>}
+          </span>
+          <SkillMeter level={skill.level} />
         </Reveal>
       ))}
     </ul>
@@ -143,19 +182,12 @@ export function SkillGroups({ skills }: { skills: SkillData[] }) {
   for (const skill of skills) groups.set(skill.category, [...(groups.get(skill.category) ?? []), skill]);
 
   return (
-    <div className="flex flex-col gap-14">
+    <div className="flex flex-col gap-16">
       {[...groups].map(([category, items]) => (
-        <Reveal as="section" key={category} className="flex flex-col gap-5">
+        <section key={category} className="flex flex-col gap-6">
           <h2 className="text-sm font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">{category}</h2>
-          <ul role="list" className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((skill) => (
-              <li key={skill.id} className="flex flex-col gap-1">
-                <span className="font-medium">{skill.name}</span>
-                {skill.description && <span className="text-sm text-zinc-500 dark:text-zinc-400">{skill.description}</span>}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+          <SkillRows skills={items} />
+        </section>
       ))}
     </div>
   );
