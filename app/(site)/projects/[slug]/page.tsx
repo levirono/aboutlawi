@@ -5,9 +5,12 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { z } from "zod";
 import { CtaButtons, Paragraphs } from "@/components/site/blocks";
+import { JsonLd } from "@/components/site/json-ld";
 import { Reveal } from "@/components/site/reveal";
 import { Badge } from "@/components/ui/badge";
 import { findPublicProjectBySlug } from "@/server/db/queries/content";
+import { getSiteSettings } from "@/server/db/queries/site";
+import { projectJsonLd, projectMetadata } from "@/server/utils/seo";
 import { slugSchema } from "@/shared/schemas/common";
 
 const paramsSchema = z.object({ slug: slugSchema });
@@ -21,19 +24,15 @@ async function loadProject(params: PageProps<"/projects/[slug]">["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const project = await loadProject(params);
-  return {
-    title: project.title,
-    description: project.summary,
-    openGraph: project.imageUrl ? { images: [{ url: project.imageUrl }] } : undefined,
-  };
+  return projectMetadata(await loadProject(params));
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
-  const project = await loadProject(params);
+  const [project, settings] = await Promise.all([loadProject(params), getSiteSettings()]);
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-12 px-6 py-16 sm:py-24">
+      <JsonLd data={projectJsonLd(project, settings)} />
       <Link
         href="/projects"
         className="group inline-flex items-center gap-1 self-start rounded-md text-sm text-zinc-500 transition-colors hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-zinc-50"
@@ -62,7 +61,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       {project.imageUrl && (
         <Reveal className="relative aspect-video overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900">
-          <Image src={project.imageUrl} alt={project.imageAlt ?? ""} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+          <Image src={project.imageUrl} alt={project.imageAlt ?? project.title} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
         </Reveal>
       )}
 

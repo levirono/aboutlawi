@@ -1,9 +1,12 @@
+import type { Viewport } from "next";
 import { Albert_Sans } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 
 const albertSans = Albert_Sans({ variable: "--font-albert-sans", subsets: ["latin"], display: "swap" });
+
+export const viewport: Viewport = { colorScheme: "light dark" };
 
 /** Document shell only. Site and admin chrome live in their own layouts; metadata comes from the DB. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
