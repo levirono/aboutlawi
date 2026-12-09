@@ -24,6 +24,10 @@ export const serverEnvSchema = databaseEnvSchema.extend({
   CLOUDINARY_API_KEY: z.string().min(1),
   CLOUDINARY_API_SECRET: z.string().min(1),
   LOG_DIR: z.string().min(1).default("logs"),
+  /** Public origin used for canonical URLs, the sitemap and share links, e.g. https://example.com. */
+  SITE_URL: z.url({ error: "SITE_URL must be an absolute URL such as https://example.com." }).optional(),
+  /** Set automatically on Vercel; the fallback when SITE_URL is missing. */
+  VERCEL_PROJECT_PRODUCTION_URL: z.string().min(1).optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

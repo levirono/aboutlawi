@@ -47,6 +47,11 @@ export const findPublicProjectBySlug = cache(async (slug: string) => {
   return row ?? null;
 });
 
+/** Slugs and last-modified dates of visible projects, for the sitemap. */
+export async function listPublicProjectSlugs(): Promise<Pick<Project, "slug" | "updatedAt">[]> {
+  return db().select({ slug: projects.slug, updatedAt: projects.updatedAt }).from(projects).where(eq(projects.visible, true));
+}
+
 export async function listProjects(): Promise<Project[]> {
   return db().select().from(projects).orderBy(asc(projects.position), desc(projects.createdAt));
 }
