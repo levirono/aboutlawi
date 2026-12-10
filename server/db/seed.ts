@@ -86,16 +86,16 @@ async function main() {
   await db.batch([
     db.insert(schema.siteSettings).values({
       id: 1,
-      siteName: "Alex Kamau",
-      ownerName: "Alex Kamau",
-      seoTitle: "Alex Kamau — Full-stack developer",
+      siteName: "Lawi Cheruiyot",
+      ownerName: "Lawi Cheruiyot",
+      seoTitle: "Lawi Cheruiyot — Full-stack developer",
       seoDescription: "Full-stack developer building fast, accessible web products with TypeScript, Next.js and Postgres.",
       ogImageUrl: hero.imageUrl,
       ogImagePublicId: hero.imagePublicId,
     }),
 
     db.insert(schema.pageMeta).values([
-      { page: "home", title: "Alex Kamau — Full-stack developer", description: "Projects, skills and writing by Alex Kamau." },
+      { page: "home", title: "Lawi Cheruiyot — Full-stack developer", description: "Projects, skills and writing by Lawi Cheruiyot." },
       { page: "projects", title: "Projects", description: "Selected work across product, data and infrastructure." },
       { page: "skills", title: "Skills", description: "Languages, frameworks and tools I use every day." },
       { page: "achievements", title: "Achievements", description: "Awards, certifications and milestones." },
@@ -109,7 +109,7 @@ async function main() {
       {
         page: "home", key: "hero", type: "hero", position: 0,
         title: "I build calm, fast software for the web.",
-        body: "Full-stack developer in Nairobi. I turn messy problems into simple products with TypeScript, Next.js and Postgres.",
+        body: "Software Engineer with a BSc in Software Engineering and expertise across the full software development lifecycle, including system design, front-end and back-end development, mobile development, and database architecture. Proficient in Python, TypeScript, JavaScript, and Dart; Flutter, React, Next.js, Nuxt.js, Vue, and FastAPI; and DevOps practices including Docker, Kubernetes, and CI/CD. Strong database knowledge across PostgreSQL, MySQL, Firebase, Supabase, SQLite, and MongoDB. Skilled at translating complex business requirements into scalable, functional IT solutions and working with cross-functional stakeholders. Complemented by UI/UX design skills in Figma, enabling intuitive and visually compelling user experiences.",
         ...hero, imageAlt: "Abstract landscape in soft light",
         ctaLabel: "See my work", ctaHref: "/projects",
         secondaryCtaLabel: "Get in touch", secondaryCtaHref: "/contact",
@@ -146,7 +146,7 @@ async function main() {
         page: "about", key: "story", type: "rich_text", position: 1,
         title: "Background",
         body: "I have spent eight years building web products for fintech, logistics and agritech teams across East Africa.\n\nI care about clear interfaces, honest data models and code that the next person can read. Most of my work today is in TypeScript, React and Postgres.",
-        ...about, imageAlt: "Portrait of Alex Kamau",
+        ...about, imageAlt: "Portrait of Lawi Cheruiyot",
       },
       { page: "about", key: "now", type: "rich_text", position: 2, title: "Now", body: "Building an open-source invoicing toolkit and mentoring junior developers at a local bootcamp." },
       { page: "about", key: "contact-cta", type: "contact_cta", position: 3, title: "Want to work together?", ctaLabel: "Contact me", ctaHref: "/contact" },
