@@ -1,4 +1,4 @@
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 /** bcrypt work factor. The prompt requires 12 or higher. */
 export const BCRYPT_COST = 12;
